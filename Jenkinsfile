@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -13,13 +12,14 @@ pipeline {
         stage('Build') {
             steps {
                 bat 'python --version'
-                bat 'python test.py'
+                bat 'python -m py_compile test.py'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'python -m py_compile test.py'
+                echo 'Running Python tests'
+                bat 'python test.py'
             }
         }
     }
