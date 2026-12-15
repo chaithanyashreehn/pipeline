@@ -8,6 +8,13 @@ pipeline {
                 checkout scm
             }
         }
+        stage('Build') {
+    steps {
+        bat 'where python'
+        bat 'python --version'
+        bat 'python test.py'
+    }
+}
 
         stage('Build') {
             steps {
